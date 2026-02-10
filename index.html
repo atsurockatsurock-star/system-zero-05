@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-com & Resale Profit Calculator (ROAS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .input-group { margin-bottom: 1rem; }
+        .input-label { display: block; font-size: 0.75rem; color: #6b7280; margin-bottom: 0.25rem; font-weight: 600; }
+        .input-field { width: 100%; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #d1d5db; background: white; font-size: 1rem; }
+        .result-box { background: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="max-w-md mx-auto p-4 min-h-screen flex flex-col justify-center">
+
+    <div class="mb-6 text-center">
+        <h1 class="text-2xl font-black text-gray-800 tracking-tight">E-COM PROFIT CALC</h1>
+        <p class="text-xs text-gray-500">For Shopify, Amazon, Mercari & Resellers</p>
+    </div>
+
+    <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 mb-6">
+        <div class="grid grid-cols-2 gap-4">
+            <div class="input-group">
+                <label class="input-label">SALE PRICE</label>
+                <input type="number" id="price" class="input-field" placeholder="5000" oninput="calc()">
+            </div>
+            <div class="input-group">
+                <label class="input-label">COST OF GOODS</label>
+                <input type="number" id="cost" class="input-field" placeholder="2000" oninput="calc()">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div class="input-group">
+                <label class="input-label">SHIPPING/FEES</label>
+                <input type="number" id="shipping" class="input-field" placeholder="1000" oninput="calc()">
+            </div>
+            <div class="input-group">
+                <label class="input-label">AD SPEND (Total)</label>
+                <input type="number" id="ads" class="input-field" placeholder="500" oninput="calc()">
+            </div>
+        </div>
+    </div>
+
+    <div class="result-box text-center">
+        <p class="text-xs text-gray-400 font-bold tracking-widest uppercase mb-1">NET PROFIT</p>
+        <h2 id="profit" class="text-4xl font-black text-gray-900 mb-2">¥ 0</h2>
+        
+        <div class="flex justify-center space-x-4 mt-4 pt-4 border-t border-gray-100">
+            <div>
+                <p class="text-xs text-gray-400">MARGIN</p>
+                <p id="margin" class="text-lg font-bold text-blue-600">0%</p>
+            </div>
+            <div>
+                <p class="text-xs text-gray-400">ROAS</p>
+                <p id="roas" class="text-lg font-bold text-green-600">0.0x</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-6 text-center">
+        <a href="#" class="inline-block bg-black text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-gray-800 transition">
+            Start your own Brand on Shopify &rarr;
+        </a>
+    </div>
+
+    <script>
+        function calc() {
+            const price = parseFloat(document.getElementById('price').value) || 0;
+            const cost = parseFloat(document.getElementById('cost').value) || 0;
+            const shipping = parseFloat(document.getElementById('shipping').value) || 0;
+            const ads = parseFloat(document.getElementById('ads').value) || 0;
+
+            const totalCost = cost + shipping + ads;
+            const profit = price - totalCost;
+            
+            // Margin = (Profit / Price) * 100
+            const margin = price > 0 ? (profit / price) * 100 : 0;
+            
+            // ROAS = Price / Ads (if Ads > 0)
+            const roas = ads > 0 ? (price / ads) : 0;
+
+            // Formatting
+            // Detect if likely JPY (numbers > 100 often imply Yen) or USD
+            // Default to simple display
+            document.getElementById('profit').innerText = profit.toLocaleString();
+            document.getElementById('profit').style.color = profit >= 0 ? '#111827' : '#ef4444';
+
+            document.getElementById('margin').innerText = margin.toFixed(1) + '%';
+            document.getElementById('margin').style.color = margin >= 20 ? '#16a34a' : (margin > 0 ? '#2563eb' : '#dc2626');
+
+            document.getElementById('roas').innerText = roas.toFixed(2) + 'x';
+        }
+    </script>
+</body>
+</html>
